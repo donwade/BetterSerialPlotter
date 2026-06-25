@@ -28,20 +28,28 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
     set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} /W3 /MP") # warning level 4
 endif()
+#-------------------------------------------------------------------------
 
 # Use fetch content to get libraries that meii is dependent on
 include(FetchContent)
 
+#----------------
 # MAHI GUI
 #FetchContent_Declare(mahi-gui GIT_REPOSITORY https://github.com/mahilab/mahi-gui.git)
 FetchContent_Declare(mahi-gui GIT_REPOSITORY  https://github.com/donwade/mahi-gui.git)
 FetchContent_MakeAvailable(mahi-gui)
 
+#----------------
 # MAHI COM
+#FetchContent_Declare(mahi-com 
+#                    GIT_REPOSITORY https://github.com/nathandunk/mahi-com.git
+#                    GIT_TAG origin/mac-serial)  <<<<< TIP specify branch
 FetchContent_Declare(mahi-com 
-                    GIT_REPOSITORY https://github.com/nathandunk/mahi-com.git
-                    GIT_TAG origin/mac-serial)
+                    GIT_REPOSITORY https://github.com/donwade/mahi-com.git)
+
 FetchContent_MakeAvailable(mahi-com)
+
+#-------------------------------------------------------------------------
 
 set(SRC_BSP 
     ${CMAKE_SOURCE_DIR}/src/BetterSerialPlotter/Utility.cpp
