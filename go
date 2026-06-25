@@ -9,7 +9,7 @@ function test()
 }
 #-------------------------------------------------------------------------
 if [ -d build ]; then
-    ask "clean"
+    ask "clean" 2
     if [ $? != 0 ]; then
         YELLOW "cleaning"
         rm -rf build
@@ -20,16 +20,18 @@ fi
 mkdir build
 cd build
 
-export CFLAGS="-std=gnu17"
-export CXXFLAGS="-std=gnu++17"
+export CFLAGS="-g -std=gnu17"
+export CXXFLAGS="-g -std=gnu++17"
 
-cmake ..
+cmake  -DCMAKE_BUILD_TYPE=Debug ..
 ret=$?
 test $ret $LINENO
 make -j3
 ret=$?
 test $ret $LINENO
-sudo make install
+
+killit BetterSerialPlotter
+echo $PISSWORD | sudo -S make install
 ret=$?
 test $ret  $LINENO
 
