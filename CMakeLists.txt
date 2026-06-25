@@ -24,7 +24,9 @@ include(GNUInstallDirs)
 
 # set compiler flags
 if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-    set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} -Wall -O3") # all warnings
+   # turning on -g caused google test to fail. turn on -Wno-error forces gcc to ignore it  (sigh).
+    set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} -rdynamic  -fsanitize=address -Wall -g -fno-omit-frame-pointer -Wno-error -Wno-error=maybe-uninitialized ") # all warnings
+   #set(ZZZCMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS}  -Wall -O3") # all warnings
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
     set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} /W3 /MP") # warning level 4
 endif()

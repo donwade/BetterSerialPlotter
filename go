@@ -20,17 +20,25 @@ fi
 mkdir build
 cd build
 
-export CFLAGS="-g -std=gnu17"
-export CXXFLAGS="-g -std=gnu++17"
+unset CFLAGS
+unset CXXFLAGS
+unset CMAKE_CXX_FLAGS
+unset CMAKE_C_FLAGS
+unset CXX_FLAGS
+unset C_FLAGS
 
-cmake  -DCMAKE_BUILD_TYPE=Debug ..
+#cmake --debug-output -DBUILD_EXAMPLES=OFF  -DCMAKE_BUILD_TYPE=Debug ..
+cmake  -DBUILD_EXAMPLES=OFF  -DCMAKE_BUILD_TYPE=Debug ..
 ret=$?
 test $ret $LINENO
-make -j3
+
+#make SHELL='/bin/bash -x'  -j3  # inspect gcc options passed in
+make  -j3
 ret=$?
 test $ret $LINENO
 
-killit BetterSerialPlotter
+pkill -f  BetterSerialPlotter
+
 echo $PISSWORD | sudo -S make install
 ret=$?
 test $ret  $LINENO
