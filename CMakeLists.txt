@@ -33,7 +33,8 @@ endif()
 include(FetchContent)
 
 # MAHI GUI
-FetchContent_Declare(mahi-gui GIT_REPOSITORY https://github.com/mahilab/mahi-gui.git)
+#FetchContent_Declare(mahi-gui GIT_REPOSITORY https://github.com/mahilab/mahi-gui.git)
+FetchContent_Declare(mahi-gui GIT_REPOSITORY  https://github.com/donwade/mahi-gui.git)
 FetchContent_MakeAvailable(mahi-gui)
 
 # MAHI COM
