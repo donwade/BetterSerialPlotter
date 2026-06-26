@@ -37,7 +37,8 @@ make  -j3
 ret=$?
 test $ret $LINENO
 
-pkill -f  BetterSerialPlotter
+freeUSB
+#pkill -f  BetterSerialPlotter
 
 echo $PISSWORD | sudo -S make install
 ret=$?
